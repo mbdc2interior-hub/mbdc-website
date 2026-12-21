@@ -1,0 +1,126 @@
+{
+ "brand": {
+  "name": "MBDC Interior & Exterior Design",
+  "logo": "/images/mark.png",
+  "accent": "#93287f",
+  "dark": "#172544"
+ },
+ "slides": [
+  {
+   "title": "From dream to reality",
+   "text": "Home, office and commercial interiors, from drawing to handover.",
+   "image": ""
+  },
+  {
+   "title": "Offices where good work happens",
+   "text": "Planning, furniture, lighting and fit-out under one team.",
+   "image": ""
+  },
+  {
+   "title": "Exteriors that welcome you",
+   "text": "Facades and outdoor spaces designed for our climate.",
+   "image": ""
+  }
+ ],
+ "about": {
+  "title": "Who we are",
+  "text": "MBDC Interior & Exterior designs and builds practical, elegant spaces in Bangladesh. We listen first, plan carefully and stay with you until the last fitting is done.",
+  "image": "/images/logo.png"
+ },
+ "stats": [
+  {
+   "number": "50",
+   "label": "Projects completed"
+  },
+  {
+   "number": "5",
+   "label": "Years of experience"
+  },
+  {
+   "number": "40",
+   "label": "Happy clients"
+  }
+ ],
+ "services": [
+  {
+   "title": "Interior design",
+   "text": "Layouts, 3D views and material selection."
+  },
+  {
+   "title": "Exterior design",
+   "text": "Facade, entrance and landscape."
+  },
+  {
+   "title": "Office interior",
+   "text": "Workstations, meeting rooms and reception."
+  },
+  {
+   "title": "Custom furniture",
+   "text": "Made to measure for your space."
+  },
+  {
+   "title": "Renovation",
+   "text": "A fresh life for an existing space."
+  },
+  {
+   "title": "Turnkey execution",
+   "text": "One team from design to handover."
+  }
+ ],
+ "projects": [
+  {
+   "title": "Family apartment",
+   "category": "Residential",
+   "image": ""
+  },
+  {
+   "title": "Corporate office",
+   "category": "Office",
+   "image": ""
+  },
+  {
+   "title": "Dining cafe",
+   "category": "Commercial",
+   "image": ""
+  },
+  {
+   "title": "Bedroom suite",
+   "category": "Residential",
+   "image": ""
+  }
+ ],
+ "clients": [
+  {
+   "name": "Client One",
+   "logo": ""
+  },
+  {
+   "name": "Client Two",
+   "logo": ""
+  },
+  {
+   "name": "Client Three",
+   "logo": ""
+  },
+  {
+   "name": "Client Four",
+   "logo": ""
+  }
+ ],
+ "team": [
+  {
+   "name": "Your name",
+   "role": "Founder and lead designer",
+   "image": ""
+  }
+ ],
+ "contact": {
+  "title": "Tell us about your space",
+  "address": "Talukder Mansion, 5/7, Block-A, Rupatoli Housing State, Rupatoli, Barishal-8200",
+  "phone": "+8801740929888",
+  "phone2": "+8801731443090",
+  "email": "mbdc2interior@gmail.com",
+  "whatsapp": "8801740929888",
+  "facebook": "https://www.facebook.com/MBDCInteriorDesign"
+ }
+}

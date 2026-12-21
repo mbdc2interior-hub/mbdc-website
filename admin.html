@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Dashboard</title>
+<style>body{font:15px system-ui;max-width:720px;margin:auto;padding:20px}input,textarea{width:100%;box-sizing:border-box;padding:8px;margin:4px 0}fieldset{margin:12px 0;border:1px solid #bbb}button{padding:8px 14px;margin:4px 4px 4px 0;cursor:pointer}#bar{position:sticky;top:0;background:#fff;padding:8px 0}img{max-height:80px;display:block}</style></head><body>
+<div id="login"><h2>Sign in</h2><input id="pw" type="password" placeholder="Password"><button onclick="start()">Sign in</button></div>
+<div id="bar" hidden><button onclick="save()">Save and publish</button> <a href="/" target="_blank">View website</a></div><p id="msg"></p><div id="form"></div>
+<script>
+let data;
+const api=async b=>{const r=await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw.value,...b})});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Request failed ('+r.status+')');return j};
+const run=async f=>{msg.textContent='Working…';try{await f()}catch(x){msg.textContent=x.message}};
+const start=()=>run(async()=>{data=(await api({action:'load'})).content;login.hidden=true;bar.hidden=false;msg.textContent='';draw()});
+const save=()=>run(async()=>{await api({action:'save',content:data});msg.textContent='Saved. The website updates in about 1–2 minutes.'});
+const el=(t,p={})=>Object.assign(document.createElement(t),p);
+function field(obj,key){const v=obj[key];
+ if(typeof v==='object'){const f=el('fieldset');f.append(el('legend',{textContent:key}));
+  for(const k in v){f.append(field(v,k));if(Array.isArray(v))f.append(el('button',{textContent:'Remove item '+(+k+1),onclick:()=>{v.splice(k,1);draw()}}))}
+  if(Array.isArray(v))f.append(el('button',{textContent:'Add to '+key,onclick:()=>{const n={...(v[0]||{title:'',text:'',image:''})};for(const k in n)n[k]='';v.push(n);draw()}}));return f}
+ const w=el('label',{textContent:isNaN(key)?key:''}),i=el(key==='text'?'textarea':'input',{value:v,oninput:()=>obj[key]=i.value});
+ if(key==='accent'||key==='dark')i.type='color';w.append(i);
+ if(key==='image'||key==='logo'){if(v)w.append(el('img',{src:v}));w.append(el('input',{type:'file',accept:'image/*',onchange:ev=>run(async()=>{
+   const bm=await createImageBitmap(ev.target.files[0]),s=Math.min(1,1600/Math.max(bm.width,bm.height)),c=el('canvas',{width:bm.width*s,height:bm.height*s});
+   c.getContext('2d').drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL('image/webp',.82),ext=u.slice(11,u.indexOf(';'));
+   obj[key]=(await api({action:'upload',ext,data:u.split(',')[1]})).path;draw();msg.textContent='Image uploaded. Now press Save and publish.'})}))}
+ return w}
+function draw(){form.replaceChildren(...Object.keys(data).map(k=>field(data,k)))}
+</script></body></html>

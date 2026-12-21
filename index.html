@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MBDC Interior & Exterior</title><link rel="icon" href="images/mark.png">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--a:#b08a4a;--d:#1f2a27}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font:17px/1.7 Mulish,sans-serif;background:#e9e7e1;color:#222}h1,h2,h3{font-family:Marcellus,serif;font-weight:400;line-height:1.2}img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 5vw;background:#fff;color:var(--d);box-shadow:0 1px 8px #0002;align-items:center}nav img{height:48px}#about .ph{background-color:#fff;background-size:contain;background-repeat:no-repeat;aspect-ratio:1;max-width:460px}nav div{display:flex;gap:18px;font-size:14px}
+.hero{height:100svh;min-height:520px;position:relative;overflow:hidden;background:var(--d);color:#fff}
+.slide{position:absolute;inset:0;clip-path:inset(0 50%);transition:clip-path 1.2s ease,visibility 1.2s;visibility:hidden;display:flex;align-items:flex-end;padding:0 5vw 12vh}
+.slide.on{clip-path:inset(0);visibility:visible}.bg{position:absolute;inset:0;background:linear-gradient(120deg,#51645e,var(--d)) center/cover;transition:transform 7s}.on .bg{transform:scale(1.08)}
+.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#000a)}
+.copy{position:relative;z-index:1;max-width:760px}h1{font-size:clamp(38px,7vw,82px);margin-bottom:14px}
+.btn{display:inline-block;margin-top:22px;padding:12px 28px;border:1px solid var(--a);background:var(--a);color:#fff}
+section{padding:90px 5vw}h2{font-size:clamp(30px,4vw,46px);margin-bottom:30px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:50px;align-items:center}
+.ph{aspect-ratio:4/3;background:linear-gradient(135deg,#b9b4a8,#8d948c) center/cover}
+.stats{display:flex;flex-wrap:wrap;justify-content:space-around;gap:30px;background:var(--a);color:#fff;text-align:center;padding:50px 5vw}.stats b{display:block;font:56px Marcellus,serif}
+.dark{background:var(--d);color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px}
+.svc{padding:34px;border-top:1px solid #fff3;transition:background .4s}.svc:hover{background:var(--a)}
+.work{position:relative;overflow:hidden;color:#fff}.work .ph{transition:transform .8s}.work:hover .ph{transform:scale(1.1)}.work div:last-child{position:absolute;inset:auto 0 0;padding:40px 20px 18px;background:linear-gradient(transparent,#000b)}
+.marquee{overflow:hidden;padding:50px 0;background:#fff}.track{display:flex;width:max-content;animation:m 25s linear infinite}.track span{width:220px;display:grid;place-items:center;font:22px Marcellus}.track img{max-height:70px}@keyframes m{to{transform:translateX(-50%)}}
+.r{opacity:0;transform:translateY(40px);transition:.8s}.r.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main id="app"></main>
+<script>
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),bg=u=>u?`style="background-image:url('${e(encodeURI(u))}')"`:'';
+fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{
+const b=c.brand,k=c.contact,s=document.documentElement.style;s.setProperty('--a',b.accent);s.setProperty('--d',b.dark);document.title=b.name;
+app.innerHTML=`<nav><span style="display:flex;align-items:center;gap:10px">${b.logo?`<img src="${e(b.logo)}" alt="">`:''}<strong>${e(b.name)}</strong></span><div><a href="#about">About</a><a href="#services">Services</a><a href="#work">Projects</a><a href="#contact">Contact</a></div></nav>
+<header class="hero">${c.slides.map((x,i)=>`<div class="slide ${i?'':'on'}"><div class="bg" ${bg(x.image)}></div><div class="copy"><h1>${e(x.title)}</h1><p>${e(x.text)}</p><a class="btn" href="#work">View projects</a></div></div>`).join('')}</header>
+<section id="about" class="two r"><div><h2>${e(c.about.title)}</h2><p>${e(c.about.text)}</p></div><div class="ph" ${bg(c.about.image)}></div></section>
+<div class="stats">${c.stats.map(x=>`<div><b data-n="${e(x.number)}">0</b>${e(x.label)}</div>`).join('')}</div>
+<section id="services" class="dark r"><h2>What we do</h2><div class="grid">${c.services.map(x=>`<div class="svc"><h3>${e(x.title)}</h3><p>${e(x.text)}</p></div>`).join('')}</div></section>
+<section id="work" class="r"><h2>Selected projects</h2><div class="grid">${c.projects.map(x=>`<div class="work"><div class="ph" ${bg(x.image)}></div><div><h3>${e(x.title)}</h3>${e(x.category)}</div></div>`).join('')}</div></section>
+<div class="marquee"><div class="track">${[...c.clients,...c.clients].map(x=>`<span>${x.logo?`<img src="${e(x.logo)}" alt="${e(x.name)}">`:e(x.name)}</span>`).join('')}</div></div>
+<section id="team" class="r"><h2>Our team</h2><div class="grid">${c.team.map(x=>`<div><div class="ph" ${bg(x.image)}></div><h3>${e(x.name)}</h3><p>${e(x.role)}</p></div>`).join('')}</div></section>
+<section id="contact" class="dark r"><h2>${e(k.title)}</h2><p>${e(k.address)}<br><a href="tel:${e(k.phone)}">${e(k.phone)}</a><br><a href="tel:${e(k.phone2)}">${e(k.phone2)}</a><br><a href="mailto:${e(k.email)}">${e(k.email)}</a><br><a href="${/^https?:/.test(k.facebook)?e(k.facebook):'#'}">Facebook</a></p><a class="btn" href="https://wa.me/${e(k.whatsapp)}">Message us on WhatsApp</a></section>`;
+const S=[...document.querySelectorAll('.slide')];let i=0;if(S.length>1)setInterval(()=>{S[i].classList.remove('on');S[i=(i+1)%S.length].classList.add('on')},5500);
+const o=new IntersectionObserver(a=>a.forEach(x=>{if(!x.isIntersecting)return;const t=x.target;o.unobserve(t);
+if(t.dataset.n){const n=parseInt(t.dataset.n)||0;let v=0;const id=setInterval(()=>{v=Math.min(n,v+Math.ceil(n/50));t.textContent=v+'+';if(v>=n)clearInterval(id)},30)}else t.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.r,[data-n]').forEach(x=>o.observe(x));
+});
+</script></body></html>
